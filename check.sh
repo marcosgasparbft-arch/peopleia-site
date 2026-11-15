@@ -5,7 +5,7 @@ falhas=0
 tem() { grep -qF -- "$2" "$1" 2>/dev/null || { echo "FALTA em $1: $2"; falhas=1; }; }
 nao_tem() { if grep -qiE -- "$2" "$1" 2>/dev/null; then echo "PROIBIDO em $1: $2"; falhas=1; fi; }
 
-NOME='Marcos Paulo Gaspar ME'
+NOME='MARCOS PAULO GASPAR'
 CNPJ='42.872.073/0001-13'
 EMAIL='marcosgaspar@outlook.com'
 
@@ -20,6 +20,7 @@ for f in index.html privacidade/index.html; do
   nao_tem "$f" 'src="https?:'
   nao_tem "$f" '<link[^>]+https?:'
   nao_tem "$f" '@import'
+  nao_tem "$f" 'Gaspar ME'
   nao_tem "$f" 'UTF([^-]|$)|Rio Claro|Limeira'
 done
 

@@ -12,7 +12,7 @@
 
 ## Global Constraints
 - Dados copiados exatamente:
-  - Nome empresarial: `Marcos Paulo Gaspar ME`
+  - Nome empresarial: `MARCOS PAULO GASPAR`
   - CNPJ: pendente; o usuário vai informar
   - Endereço: `Rua Gaspar Coqueiro, nº 44`, bairro pendente, `São Paulo/SP`, `CEP 05763-390`
   - Telefone: `+55 11 94276-8966`
@@ -55,4 +55,4 @@
 - [ ] **Step 3:** no registro.br, em DNS do domínio, criar registros A para `185.199.108.153`, `.109.153`, `.110.153` e `.111.153`, registros AAAA para `2606:50c0:8000::153`, `8001::153`, `8002::153` e `8003::153`, e um CNAME `www` apontando para `<usuario>.github.io`.
 - [ ] **Step 4:** rodar `nslookup peopleia.com.br`. Esperado: os 4 IPs do GitHub.
 - [ ] **Step 5:** quando o certificado sair, ligar "Enforce HTTPS". Rodar `curl -sI https://peopleia.com.br/privacidade/`. Esperado: `HTTP/2 200`.
-- [ ] **Step 6:** trocar o Site do portfólio PEOPLEia para `https://peopleia.com.br`, e o nome legal para `Marcos Paulo Gaspar ME`, igual ao cartão CNPJ.
+- [ ] **Step 6:** trocar o Site do portfólio PEOPLEia para `https://peopleia.com.br`, e o nome legal para `MARCOS PAULO GASPAR`, igual ao cartão CNPJ.

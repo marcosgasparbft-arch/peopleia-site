@@ -30,7 +30,7 @@ A Meta precisa verificar o portfólio PEOPLEia para liberar o número real do Wh
 
 ## Dados (fornecidos pelo usuário em 2026-11-14)
 - Domínio: peopleia.com.br
-- Nome empresarial: Marcos Paulo Gaspar ME (o portfólio da Meta mostra "MARCOS PAULO GASPAR" e precisa ser igualado)
+- Nome empresarial: MARCOS PAULO GASPAR (o portfólio da Meta mostra "MARCOS PAULO GASPAR" e precisa ser igualado)
 - Endereço: Rua Gaspar Coqueiro, nº 44, São Paulo/SP, CEP 05763-390 (o CEP vem do portfólio; falta o bairro)
 - Telefone: +55 11 94276-8966 (do portfólio)
 - E-mail: marcosgaspar@outlook.com (provisório, até existir e-mail no domínio)
