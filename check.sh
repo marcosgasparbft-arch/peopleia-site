@@ -32,9 +32,14 @@ tem index.html 'CEP 05763-390'
 tem index.html '+55 11 94276-8966'
 tem index.html 'href="privacidade/"'
 
-for t in WhatsApp '30 dias' '24 meses' operador LGPD controlador 'quatro primeiros dígitos do CPF' '14/11/2026'; do
+for t in WhatsApp '30 dias' '24 meses' operador LGPD controlador '14/11/2026' \
+         'nossos servidores' 'Exclusão de dados' 'até 15 dias' 'fora do Brasil' 'não são lidas'; do
   tem privacidade/index.html "$t"
 done
+# A regra da senha vai só na mensagem ao colaborador, nunca em página pública.
+nao_tem privacidade/index.html 'dígitos do CPF'
+# O número recebe mensagens (webhook); dizer que não recebe é falso.
+nao_tem privacidade/index.html 'não recebe respostas'
 
 [ "$(tr -d '\r\n ' < CNAME 2>/dev/null)" = 'peopleia.com.br' ] || { echo "CNAME deve conter peopleia.com.br"; falhas=1; }
 
