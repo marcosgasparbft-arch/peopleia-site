@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Confere se as páginas trazem os dados exatos do cartão CNPJ e nada externo.
+cd "$(dirname "$0")"
+falhas=0
+tem() { grep -qF -- "$2" "$1" 2>/dev/null || { echo "FALTA em $1: $2"; falhas=1; }; }
+nao_tem() { if grep -qiE -- "$2" "$1" 2>/dev/null; then echo "PROIBIDO em $1: $2"; falhas=1; fi; }
+
+NOME='Marcos Paulo Gaspar ME'
+CNPJ='42.872.073/0001-13'
+EMAIL='marcosgaspar@outlook.com'
+
+for f in index.html privacidade/index.html; do
+  [ -f "$f" ] || { echo "ARQUIVO AUSENTE: $f"; falhas=1; continue; }
+  tem "$f" 'lang="pt-BR"'
+  tem "$f" '<meta name="viewport" content="width=device-width, initial-scale=1">'
+  tem "$f" "$NOME"
+  tem "$f" "$CNPJ"
+  tem "$f" "$EMAIL"
+  nao_tem "$f" '<script'
+  nao_tem "$f" 'src="https?:'
+  nao_tem "$f" '<link[^>]+https?:'
+  nao_tem "$f" '@import'
+  nao_tem "$f" 'UTF([^-]|$)|Rio Claro|Limeira'
+done
+
+tem index.html 'PEOPLEia'
+tem index.html 'Consultoria e sistemas de gestão de RH e Departamento Pessoal.'
+tem index.html 'Rua Gaspar Coqueiro, nº 44'
+tem index.html 'Jardim Piracuama'
+tem index.html 'São Paulo/SP'
+tem index.html 'CEP 05763-390'
+tem index.html '+55 11 94276-8966'
+tem index.html 'href="privacidade/"'
+
+for t in WhatsApp '30 dias' '24 meses' operador LGPD controlador 'quatro primeiros dígitos do CPF' '14/11/2026'; do
+  tem privacidade/index.html "$t"
+done
+
+[ "$(tr -d '\r\n ' < CNAME 2>/dev/null)" = 'peopleia.com.br' ] || { echo "CNAME deve conter peopleia.com.br"; falhas=1; }
+
+[ $falhas -eq 0 ] && echo "OK: tudo conferido"
+exit $falhas

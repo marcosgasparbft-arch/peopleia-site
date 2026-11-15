@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEOPLEia</title>
+<meta name="description" content="PEOPLEia: consultoria e sistemas de gestão de RH e Departamento Pessoal.">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --texto:#1d2329; --suave:#5b6670; --linha:#e3e5e8; --marca:#1f5f8b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14181c; --card:#1c2228; --texto:#e8ecef; --suave:#a3adb6; --linha:#2c343c; --marca:#7db8e0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--texto);
+         font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:48px 16px; }
+  h1 { font-size:2.25rem; margin:0; letter-spacing:-.02em; color:var(--marca); }
+  .lema { font-size:1.15rem; color:var(--suave); margin:.5rem 0 2.5rem; }
+  section { background:var(--card); border:1px solid var(--linha); border-radius:12px; padding:24px; }
+  h2 { font-size:1.1rem; margin:0 0 1rem; }
+  dl { margin:0; display:grid; grid-template-columns:max-content 1fr; gap:.5rem 1.25rem; }
+  dt { color:var(--suave); }
+  dd { margin:0; overflow-wrap:anywhere; }
+  @media (max-width:480px) { dl { grid-template-columns:1fr; gap:0; } dd { margin-bottom:.75rem; } }
+  a { color:var(--marca); }
+  footer { margin-top:2rem; font-size:.9rem; color:var(--suave); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>PEOPLEia</h1>
+    <p class="lema">Consultoria e sistemas de gestão de RH e Departamento Pessoal.</p>
+  </header>
+
+  <section aria-labelledby="dados">
+    <h2 id="dados">Dados da empresa</h2>
+    <dl>
+      <dt>Nome empresarial</dt><dd>Marcos Paulo Gaspar ME</dd>
+      <dt>Nome fantasia</dt><dd>PEOPLEia</dd>
+      <dt>CNPJ</dt><dd>42.872.073/0001-13</dd>
+      <dt>Endereço</dt><dd>Rua Gaspar Coqueiro, nº 44 – Jardim Piracuama<br>São Paulo/SP – CEP 05763-390</dd>
+      <dt>Telefone</dt><dd><a href="tel:+5511942768966">+55 11 94276-8966</a></dd>
+      <dt>E-mail</dt><dd><a href="mailto:marcosgaspar@outlook.com">marcosgaspar@outlook.com</a></dd>
+    </dl>
+  </section>
+
+  <footer>
+    <a href="privacidade/">Política de Privacidade</a> · © 2026 PEOPLEia
+  </footer>
+</main>
+</body>
+</html>
