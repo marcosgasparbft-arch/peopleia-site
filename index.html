@@ -23,6 +23,11 @@
   dd { margin:0; overflow-wrap:anywhere; }
   @media (max-width:480px) { dl { grid-template-columns:1fr; gap:0; } dd { margin-bottom:.75rem; } }
   a { color:var(--marca); }
+  .contato { margin-top:1.5rem; }
+  .contato p { margin:0 0 .5rem; }
+  .botao { display:inline-block; margin-top:.5rem; padding:.6rem 1.25rem; border-radius:8px;
+           background:var(--marca); color:var(--card); text-decoration:none; font-weight:600; }
+  .botao:hover, .botao:focus-visible { filter:brightness(1.1); }
   footer { margin-top:2rem; font-size:.9rem; color:var(--suave); }
 </style>
 </head>
@@ -40,9 +45,14 @@
       <dt>Nome fantasia</dt><dd>PEOPLEIA</dd>
       <dt>CNPJ</dt><dd>42.872.073/0001-13</dd>
       <dt>Endereço</dt><dd>Rua Gaspar Coqueiro, nº 44 – Jardim Piracuama<br>São Paulo/SP – CEP 05763-390</dd>
-      <dt>Telefone</dt><dd><a href="tel:+5511995063205">+55 11 99506-3205</a></dd>
-      <dt>E-mail</dt><dd><a href="mailto:marcosgaspar@outlook.com">marcosgaspar@outlook.com</a></dd>
     </dl>
+  </section>
+
+  <section class="contato" aria-labelledby="contato">
+    <h2 id="contato">Fale com a PEOPLEIA</h2>
+    <p>Atendimento exclusivo para empresas.</p>
+    <p><a href="mailto:contato@peopleia.com.br">contato@peopleia.com.br</a></p>
+    <a class="botao" href="mailto:contato@peopleia.com.br?subject=Contato%20pelo%20site">Enviar e-mail</a>
   </section>
 
   <footer>

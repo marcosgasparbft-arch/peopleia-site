@@ -7,7 +7,7 @@ nao_tem() { if grep -qiE -- "$2" "$1" 2>/dev/null; then echo "PROIBIDO em $1: $2
 
 NOME='MARCOS PAULO GASPAR'
 CNPJ='42.872.073/0001-13'
-EMAIL='marcosgaspar@outlook.com'
+EMAIL='contato@peopleia.com.br'
 
 for f in index.html privacidade/index.html; do
   [ -f "$f" ] || { echo "ARQUIVO AUSENTE: $f"; falhas=1; continue; }
@@ -21,6 +21,8 @@ for f in index.html privacidade/index.html; do
   nao_tem "$f" '<link[^>]+https?:'
   nao_tem "$f" '@import'
   nao_tem "$f" 'Gaspar ME'
+  nao_tem "$f" 'outlook\.com'
+  nao_tem "$f" 'tel:|\+55'
   nao_tem "$f" 'UTF([^-]|$)|Rio Claro|Limeira'
 done
 
@@ -30,10 +32,12 @@ tem index.html 'Rua Gaspar Coqueiro, nº 44'
 tem index.html 'Jardim Piracuama'
 tem index.html 'São Paulo/SP'
 tem index.html 'CEP 05763-390'
-tem index.html '+55 11 99506-3205'
+tem index.html 'Fale com a PEOPLEIA'
+tem index.html 'Atendimento exclusivo para empresas.'
+tem index.html 'mailto:contato@peopleia.com.br?subject=Contato%20pelo%20site'
 tem index.html 'href="privacidade/"'
 
-for t in WhatsApp '30 dias' '24 meses' operador LGPD controlador '14/11/2026' \
+for t in WhatsApp '30 dias' '24 meses' operador LGPD controlador '15/11/2026' \
          'nossos servidores' 'Exclusão de dados' 'até 15 dias' 'fora do Brasil' 'não são lidas'; do
   tem privacidade/index.html "$t"
 done
