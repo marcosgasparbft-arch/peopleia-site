@@ -24,13 +24,13 @@ for f in index.html privacidade/index.html; do
   nao_tem "$f" 'UTF([^-]|$)|Rio Claro|Limeira'
 done
 
-tem index.html 'PEOPLEia'
+tem index.html 'PEOPLEIA'
 tem index.html 'Consultoria e sistemas de gestão de RH e Departamento Pessoal.'
 tem index.html 'Rua Gaspar Coqueiro, nº 44'
 tem index.html 'Jardim Piracuama'
 tem index.html 'São Paulo/SP'
 tem index.html 'CEP 05763-390'
-tem index.html '+55 11 94276-8966'
+tem index.html '+55 11 99506-3205'
 tem index.html 'href="privacidade/"'
 
 for t in WhatsApp '30 dias' '24 meses' operador LGPD controlador '14/11/2026' \
