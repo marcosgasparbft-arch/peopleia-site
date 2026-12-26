@@ -37,10 +37,12 @@ tem index.html 'Atendimento exclusivo para empresas.'
 tem index.html 'mailto:contato@peopleia.com.br?subject=Contato%20pelo%20site'
 tem index.html 'href="privacidade/"'
 
-for t in WhatsApp '30 dias' '24 meses' operador LGPD controlador '15/11/2026' \
+for t in WhatsApp '10 dias' '24 meses' operador LGPD controlador '25/12/2026' \
          'nossos servidores' 'Exclusão de dados' 'até 15 dias' 'fora do Brasil' 'não são lidas'; do
   tem privacidade/index.html "$t"
 done
+# O PDF fica 10 dias (decisão de 25/12/2026); o prazo antigo não pode sobrar.
+nao_tem privacidade/index.html '30 dias'
 # A regra da senha vai só na mensagem ao colaborador, nunca em página pública.
 nao_tem privacidade/index.html 'dígitos do CPF'
 # O número recebe mensagens (webhook); dizer que não recebe é falso.
